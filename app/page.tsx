@@ -54,7 +54,7 @@ export default function Home() {
   return (
     <main className="flex flex-col items-center">
       {/* Hero */}
-      <section className="relative w-full h-screen flex flex-col items-center justify-center text-center text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
+      <section className="relative w-full h-screen flex flex-col items-center justify-center text-center text-white bg-gradient-to-b from-slate-950 via-slate-900 to-white bg-no-repeat bg-[length:100%_160%] bg-bottom">
         <motion.h1
           initial={{ opacity: 0, y: -50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}
           className="text-6xl md:text-7xl font-extrabold drop-shadow-lg"
@@ -78,13 +78,14 @@ export default function Home() {
             <Mail className="w-7 h-7" />
           </a>
         </div>
+        {/* Gradient is stretched and bottom-aligned to soften the seam */}
       </section>
 
       {/* Quick Stats */}
       <section className="max-w-5xl py-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
         {[
           ["🤖", "3+", "Years in Robotics"],
-          ["🛠️", "10+", "CAD Projects"],
+          ["🛠️", "10+", "major CAD Projects"],
           ["🧪", "2", "STEM Internships"],
           ["⏳", "2500+", "Hours Of 3D printing"],
         ].map(([icon, stat, label], i) => (
