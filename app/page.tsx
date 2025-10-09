@@ -22,8 +22,12 @@ export default function Home() {
     { src: "/TrashSorterCADIsometricPortfolio.png", caption: "Trash Sorter — CAD Isometric" },
     { src: "/TrashSorterIRLFrontPortfolio.jpg", caption: "Trash Sorter — Front View" },
     { src: "/TrashSorterIRLIsometricPortfolio.jpg", caption: "Trash Sorter — Isometric View" },
-    { src: "/CycloidalGearboxOutside.png", caption: "Cycloidal Gearbox — Outside Base" },
-    { src: "/CycloidalGearboxSection.png", caption: "Cycloidal Gearbox — Sectioned Veiw" },
+    { src: "/CycloidalGearboxOutside.png", caption: "Cycloidal Gearbox (V1) — Cad Outside Base" },
+    { src: "/CycloidalGearboxSection.png", caption: "Cycloidal Gearbox (V1) — Cad Sectioned Veiw" },
+    { src: "/CycloidalGearboxIRL1.jpg", caption: "Cycloidal Gearbox (V1) — Assembled Angle 1" },
+    { src: "/CycloidalGearboxIRL2.jpg", caption: "Cycloidal Gearbox (V1) — Assembled Angle 2" },
+    { src: "/CycloidalGearboxIRL3.jpg", caption: "Cycloidal Gearbox (V1) — Assembled Angle 3" }
+
 
   ];
 
