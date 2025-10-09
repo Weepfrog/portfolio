@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 export default function Home() {
   // If you deploy at /portfolio on GitHub Pages, next/image will respect basePath automatically.
@@ -52,9 +52,9 @@ export default function Home() {
   }, [isOpen, prev, next]);
 
   return (
-    <main className="flex flex-col items-center">
+    <main className="flex flex-col items-center pt-16">
       {/* Hero */}
-      <section className="relative w-full h-screen flex flex-col items-center justify-center text-center text-white bg-gradient-to-b from-slate-950 via-slate-900 to-white bg-no-repeat bg-[length:100%_160%] bg-bottom">
+      <section id="home" className="relative w-full h-screen flex flex-col items-center justify-center text-center text-white bg-gradient-to-b from-slate-950 via-slate-900 to-white bg-no-repeat bg-[length:100%_160%] bg-bottom">
         <motion.h1
           initial={{ opacity: 0, y: -50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}
           className="text-6xl md:text-7xl font-extrabold drop-shadow-lg"
@@ -68,13 +68,13 @@ export default function Home() {
           Robotics Leader • Engineer • Researcher • Innovator
         </motion.p>
         <div className="flex gap-6 mt-10">
-          <a href="https://github.com/Weepfrog" target="_blank" rel="noreferrer" className="bg-white/20 p-3 rounded-full hover:scale-110 transition">
+          <a href="https://github.com/Weepfrog" aria-label="GitHub" target="_blank" rel="noreferrer" className="bg-white/20 p-3 rounded-full hover:scale-110 transition">
             <Github className="w-7 h-7" />
           </a>
-          <a href="https://www.linkedin.com/in/zachary-housman" target="_blank" rel="noreferrer" className="bg-white/20 p-3 rounded-full hover:scale-110 transition">
+          <a href="https://www.linkedin.com/in/zachary-housman" aria-label="LinkedIn" target="_blank" rel="noreferrer" className="bg-white/20 p-3 rounded-full hover:scale-110 transition">
             <Linkedin className="w-7 h-7" />
           </a>
-          <a href="mailto:housmanzach@gmail.com" className="bg-white/20 p-3 rounded-full hover:scale-110 transition">
+          <a href="mailto:housmanzach@gmail.com" aria-label="Email" className="bg-white/20 p-3 rounded-full hover:scale-110 transition">
             <Mail className="w-7 h-7" />
           </a>
         </div>
@@ -82,18 +82,18 @@ export default function Home() {
       </section>
 
       {/* Quick Stats */}
-      <section className="max-w-5xl py-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <section id="stats" className="max-w-5xl py-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
         {[
           ["🤖", "3+", "Years in Robotics"],
           ["🛠️", "10+", "major CAD Projects"],
           ["🧪", "2", "STEM Internships"],
           ["⏳", "2500+", "Hours Of 3D printing"],
         ].map(([icon, stat, label], i) => (
-          <motion.div key={i} whileHover={{ scale: 1.05 }} className="bg-white rounded-2xl shadow-md p-6">
+          <div key={i} className="bg-white rounded-2xl shadow-md p-6 transition-transform hover:scale-105">
             <div className="text-3xl">{icon}</div>
             <h3 className="text-2xl font-bold">{stat}</h3>
             <p className="text-gray-600">{label}</p>
-          </motion.div>
+          </div>
         ))}
       </section>
 
@@ -123,16 +123,16 @@ export default function Home() {
                 "STEM camp counselor (robotics/coding) and NCE theater Assistant Music Director — teaching, leading, and creating with students. Participating in many bands colaborating with other musicians",
             },
           ].map((c, i) => (
-            <motion.div key={i} whileHover={{ scale: 1.05 }} className="bg-white p-6 rounded-2xl shadow-md">
+            <div key={i} className="bg-white p-6 rounded-2xl shadow-md transition-transform hover:scale-105">
               <h3 className="text-xl font-bold mb-2">{c.title}</h3>
               <p className="text-gray-700">{c.text}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
 
       {/* Experience Timeline */}
-      <section className="max-w-5xl px-6 mb-20">
+      <section id="experience" className="max-w-5xl px-6 mb-20" style={{ contentVisibility: 'auto', containIntrinsicSize: '1px 1000px' }}>
         <h2 className="text-3xl font-bold mb-8 text-center">Experience</h2>
         <div className="relative border-l-4 border-indigo-500">
           {[
@@ -157,7 +157,7 @@ export default function Home() {
       </section>
 
       {/* Projects */}
-      <section className="max-w-5xl px-6 mb-20">
+      <section id="projects" className="max-w-5xl px-6 mb-20" style={{ contentVisibility: 'auto', containIntrinsicSize: '1px 1000px' }}>
         <h2 className="text-3xl font-bold mb-8 text-center">Projects</h2>
         <div className="grid md:grid-cols-2 gap-6">
           {[
@@ -169,16 +169,16 @@ export default function Home() {
             ["Team Training Tools", "Reusable CAD/Java templates and debugging workflows used annually by LigerBots."],
             ["Cycloidal Gearbox", "Fully modeled and assembled; used for demonstrations and engeneering practice"],
           ].map(([title, desc], i) => (
-            <motion.div key={i} whileHover={{ scale: 1.05 }} className="bg-white p-6 rounded-2xl shadow-md">
+            <div key={i} className="bg-white p-6 rounded-2xl shadow-md transition-transform hover:scale-105">
               <h3 className="font-bold text-lg mb-2">{title}</h3>
               <p className="text-gray-700">{desc}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
 
       {/* Gallery (large images, 2-column grid) */}
-      <section className="max-w-6xl px-6 mb-20 text-center">
+      <section id="gallery" className="max-w-6xl px-6 mb-20 text-center" style={{ contentVisibility: 'auto', containIntrinsicSize: '1px 1000px' }}>
         <h2 className="text-3xl font-bold mb-8">Gallery</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -194,6 +194,7 @@ export default function Home() {
                 width={1200}
                 height={800}
                 className="rounded-xl shadow w-full h-auto object-contain bg-gray-100"
+                sizes="(min-width: 768px) 50vw, 100vw"
               />
               <p className="text-sm text-gray-600 mt-2">{img.caption}</p>
             </div>
@@ -247,7 +248,7 @@ export default function Home() {
 
 
       {/* Contact */}
-      <section className="max-w-3xl mb-20 text-center px-6">
+      <section id="contact" className="max-w-3xl mb-20 text-center px-6">
         <h2 className="text-3xl font-bold mb-4">Contact</h2>
         <p className="text-gray-700">
           📧 housmanzach@gmail.com • 💻 GitHub: Weepfrog • 🔗 LinkedIn: Zachary Housman
